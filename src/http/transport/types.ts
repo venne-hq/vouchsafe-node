@@ -120,6 +120,16 @@ export interface RequestPagination<Page> {
    * rather than a query parameter.
    */
   bodyProperty?: string;
+  /**
+   * Offset with no `step`: the offset is a page index. The first request sends 1 when the caller gave
+   * none, and every next request adds exactly 1.
+   */
+  steplessOffset?: boolean;
+  /**
+   * The offset is a page index (`offsetSemantics: page-index`): the first request sends 0 when the
+   * caller gave none, and every next request adds exactly 1 whatever the page size.
+   */
+  pageIndex?: boolean;
   /** JSON path to extract page data from response */
   pagePath: string[];
   /** Schema for validating page data */

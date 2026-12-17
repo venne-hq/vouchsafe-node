@@ -264,6 +264,7 @@ export class HttpClient {
         // No declared `pageSize` (stepless offset — gap doc row 200) means `nextPage()` has no
         // fixed increment to fall back on; the only signal for how far the offset actually moved
         // is how many items this just-fetched page returned.
+        // A stepless offset is a page index, so `nextPage()` moves it by one whatever the item count.
         const offsetIncrement = this.getPage<FullResponse, T[]>(request, response).length;
         request.nextPage(undefined, offsetIncrement);
         return this.callWithRawResponse<FullResponse>(request as unknown as Request);
@@ -303,7 +304,14 @@ export class HttpClient {
 
     let curr: any = data;
     for (const segment of request.pagination.pagePath || []) {
+      if (curr === null || curr === undefined) {
+        break;
+      }
       curr = curr[segment];
+    }
+
+    if (curr === null || curr === undefined) {
+      curr = [];
     }
 
     const page = curr;

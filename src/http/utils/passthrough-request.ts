@@ -113,7 +113,12 @@ export async function makePassthroughRequest(
       try {
         response = await fetchImpl(requestInput, { ...init, headers, signal });
       } catch (error) {
-        if (attempt === maxAttempts) {
+        const retriable = isTimeoutFailure(
+          timeoutSignal,
+          init?.signal,
+          requestOptions?.abortSignal,
+        );
+        if (attempt === maxAttempts || !retriable) {
           if (log.isError()) {
             log.error(
               `HTTP Error: ${error instanceof Error ? error.message : String(error)} url=${logUrl}`,
@@ -169,6 +174,13 @@ export async function makePassthroughRequest(
   throw new Error('Passthrough request failed after retrying.');
 }
 
+function isTimeoutFailure(
+  timeoutSignal: AbortSignal | undefined,
+  ...callerSignals: (AbortSignal | null | undefined)[]
+): boolean {
+  return timeoutSignal?.aborted === true && !callerSignals.some((signal) => signal?.aborted);
+}
+
 /**
  * Whether it's safe to send the same request body across multiple retry attempts. A `Request`
  * input is always safe — a fresh `.clone()` is taken per attempt. A non-`Request` `init.body`
@@ -209,9 +221,9 @@ function parseRetryAfterMs(response: Response): number | undefined {
 
 /**
  * Resolves a relative `string` input against `baseUrl`; `URL` and `Request` pass through
- * unchanged. Absolute strings (including protocol-relative `//host/path`) are also left to
- * `new URL`'s own resolution — it already returns an absolute input untouched and joins a
- * protocol-relative one onto `baseUrl`'s scheme, so there's no need to hand-roll that check.
+ * unchanged. Relative paths preserve any path prefix on `baseUrl` (for example, `/v2.1/items`
+ * against `https://demo.docusign.net/restapi` resolves to `.../restapi/v2.1/items`), while
+ * absolute, protocol-relative, and query/fragment-only strings delegate directly to `new URL`.
  */
 function resolvePassthroughInput(
   input: Request | string | URL,
@@ -220,7 +232,18 @@ function resolvePassthroughInput(
   if (typeof input !== 'string' || !baseUrl) {
     return input;
   }
-  return new URL(input, baseUrl).toString();
+  if (
+    input.length === 0 ||
+    /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(input) ||
+    input.startsWith('//') ||
+    input.startsWith('?') ||
+    input.startsWith('#')
+  ) {
+    return new URL(input, baseUrl).toString();
+  }
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const normalizedPath = input.startsWith('/') ? input.slice(1) : input;
+  return new URL(`./${normalizedPath}`, normalizedBase).toString();
 }
 
 function passthroughInputUrl(input: Request | string | URL): string {

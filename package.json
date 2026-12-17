@@ -44,7 +44,7 @@
   "author": "Vouchsafe",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vouchsafe/vouchsafe-node.git"
+    "url": "git+https://github.com/venne-hq/vouchsafe-node.git"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

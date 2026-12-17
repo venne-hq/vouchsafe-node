@@ -1,6 +1,6 @@
 {
-  "sdkGenVersion": "3.40.0",
-  "resolvedGeneratorVersion": "4.23.2",
+  "sdkGenVersion": "3.47.0",
+  "resolvedGeneratorVersion": "4.25.0",
   "config": {
     "schemaVersion": "sdk-config-ir/v1",
     "source": {
@@ -82,7 +82,7 @@
     },
     "package": {
       "packageName": "@vouchsafe/node",
-      "repository": "https://github.com/vouchsafe/vouchsafe-node"
+      "repository": "https://github.com/venne-hq/vouchsafe-node"
     },
     "output": {
       "delivery": "zip",
@@ -752,6 +752,7 @@
     "src/core/auth/index.ts",
     "src/BaseClient.ts",
     "src/exports.ts",
+    "src/version.ts",
     "src/core/exports.ts",
     "src/core/logging/exports.ts",
     "src/errors/VouchsafeApiError.ts",

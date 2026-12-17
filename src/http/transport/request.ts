@@ -110,6 +110,7 @@ export class Request<PageSchema = unknown[]> {
       // An optional body the caller left out is still paged: the next page sends one.
       this.pageBody = (params.body ?? {}) as Record<string, unknown>;
     }
+    this.startSteplessOffset();
     this.declaredErrorStatuses = params.declaredErrorStatuses;
     this.eventShape = params.eventShape;
     this.onStreamOpen = params.onStreamOpen;
@@ -304,6 +305,31 @@ export class Request<PageSchema = unknown[]> {
     return new CookieSerializer().serialize(this.cookies);
   }
 
+  /** A stepless offset the caller left out starts at page 1, so the first request sends it too. */
+  private startSteplessOffset(): void {
+    if (
+      !this.pagination ||
+      isRequestCursorPagination(this.pagination) ||
+      !(this.pagination.steplessOffset || this.pagination.pageIndex)
+    ) {
+      return;
+    }
+    const firstPage = this.pagination.pageIndex ? 0 : 1;
+    const bodyProperty = this.pagination.bodyProperty;
+    if (bodyProperty && this.pageBody) {
+      const current = this.pageBody[bodyProperty];
+      if (current === undefined || current === null) {
+        this.pageBody = { ...this.pageBody, [bodyProperty]: firstPage };
+        this.body = this.pageBody;
+      }
+      return;
+    }
+    const offsetParam = this.getOffsetParam();
+    if (offsetParam && (offsetParam.value === undefined || offsetParam.value === null)) {
+      offsetParam.value = firstPage;
+    }
+  }
+
   /**
    * Advances pagination parameters to fetch the next page.
    * Handles both cursor-based and limit-offset pagination strategies.
@@ -356,11 +382,15 @@ export class Request<PageSchema = unknown[]> {
     // Handle limit-offset pagination
     const offsetParam = this.getOffsetParam();
     if (offsetParam) {
-      const increment = this.pagination.pageSize ?? offsetIncrement;
+      const increment =
+        this.pagination.steplessOffset || this.pagination.pageIndex
+          ? 1
+          : (this.pagination.pageSize ?? offsetIncrement);
       if (increment === undefined) {
         throw new Error('pageSize is required for limit-offset pagination');
       }
-      offsetParam.value = Number(offsetParam.value) + increment;
+      // An omitted offset (a stepped pager the caller started without one) counts from item 0.
+      offsetParam.value = Number(offsetParam.value ?? 0) + increment;
     }
   }
 
