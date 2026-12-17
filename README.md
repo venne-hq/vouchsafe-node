@@ -209,7 +209,7 @@ try {
 
 ## Development
 
-**[See the contribution guidelines for this project](https://github.com/vouchsafe/vouchsafe-node/blob/main/CONTRIBUTING.md)**
+**[See the contribution guidelines for this project](https://github.com/venne-hq/vouchsafe-node/blob/main/CONTRIBUTING.md)**
 
 Contributions including issues and pull requests are welcome.
 

@@ -16,7 +16,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vouchsafe/vouchsafe-node"
+    "url": "https://github.com/venne-hq/vouchsafe-node"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
