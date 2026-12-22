@@ -14,7 +14,7 @@
 <dl>
 <dd>
 
-**Experimental (beta):** This feature is new and currently in beta. Extract and validate a supporting document. This endpoint accepts a document file (PDF, JPG, or PNG) and extracts personal identity information and address details. Extracted addresses are returned both as a flat `first_line_of_address`/`postcode` pair and as structured `addresses_formatted` (`residence_number`, `building_name`, `street`, `city`, `postcode`, `region`) — the same name and shape as in the postcode search endpoint. Extraction produces at most one address; `addresses_formatted` is empty when no address fields were extracted. **Request format:** This endpoint accepts `multipart/form-data` with: - `document` - The document file (PDF, JPG, or PNG, max 10MB) - `sub_type` (required) - The type of document (e.g., `BankStatement`, `UtilityBill`). See "Supported document types" below. - `minimum_document_length` (optional) - Minimum document age in months. Documents older than this will fail the `document_age_valid` check. **Supported document types (`sub_type`):** - `Payslip` - Employment payslips - `PensionAnnualStatement` - Pension statements - `BenefitsLetter` - Government benefits letters - `HMPPSLetter` - Probation service letters - `NHSLetter` - NHS correspondence - `BankStatement` - Bank account statements - `CreditCardStatement` - Credit card statements - `MortgageStatement` - Mortgage statements - `UtilityBill` - Gas, electricity, water bills - `MobilePhoneBill` - Mobile phone bills **Validations performed:** - `required_fields_extracted` - Key identity fields were successfully extracted. These are: `first_name`, `last_name`, `first_line_of_address` and `postcode` - `category_match` - Document matches the specified sub_type - `document_age_valid` - Document is within acceptable age range (only if `minimum_document_length` provided) - `document_complete_and_legible` - Document is complete and readable - `tampering_signals_check` - No signs of document tampering detected Sandbox testing: In sandbox mode, the endpoint returns a mock "pass" response with sandbox values. No actual document processing occurs. \> **Request behaviour:** This is a synchronous endpoint. Processing typically takes 5-15 seconds \> depending on document complexity. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+**Experimental (beta):** This feature is new and currently in beta. Extract and validate a supporting document. This endpoint accepts a document file (PDF, JPG, or PNG) and extracts personal identity information and address details. Extracted addresses are returned both as a flat `first_line_of_address`/`postcode` pair and as structured `addresses_formatted` (`residence_number`, `building_name`, `street`, `city`, `postcode`, `region`) — the same name and shape as in the postcode search endpoint. Extraction produces at most one address; `addresses_formatted` is empty when no address fields were extracted. **Request format:** This endpoint accepts `multipart/form-data` with: - `document` - The document file (PDF, JPG, or PNG, max 10MB) - `sub_type` (required) - The type of document (e.g., `BankStatement`, `UtilityBill`). See "Supported document types" below. - `minimum_document_length` (optional) - Minimum document age in months. Documents older than this will fail the `document_age_valid` check. **Supported document types (`sub_type`):** - `Payslip` - Employment payslips - `PensionAnnualStatement` - Pension statements - `BenefitsLetter` - Government benefits letters - `HMPPSLetter` - Probation service letters - `NHSLetter` - NHS correspondence - `BankStatement` - Bank account statements - `CreditCardStatement` - Credit card statements - `MortgageStatement` - Mortgage statements - `UtilityBill` - Gas, electricity, water bills - `MobilePhoneBill` - Mobile phone bills **Validations performed:** - `required_fields_extracted` - Key identity fields were successfully extracted. These are: `first_name`, `last_name`, `first_line_of_address` and `postcode` - `category_match` - Document matches the specified sub_type - `document_age_valid` - Document is within acceptable age range (only if `minimum_document_length` provided) - `document_complete_and_legible` - Document is complete and readable - `tampering_signals_check` - No signs of document tampering detected Sandbox testing: In sandbox mode, the endpoint returns a mock "pass" response with sandbox values. No actual document processing occurs. \> **Request behaviour:** This is a synchronous endpoint. Processing typically takes 5-15 seconds \> depending on document complexity. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -220,7 +220,7 @@ await client.v1.verify.evisa({
 <dl>
 <dd>
 
-List all verifications for your team. This can be a long list, so filtering by status is recommended. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+List all verifications for your team. This can be a long list, so filtering by status is recommended. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -285,7 +285,7 @@ await client.v1.verifications.list({
 <dl>
 <dd>
 
-Request a new verification. Provide the user's email and the ID of one of your verification flows to send them through. Vouchsafe will respond with: - a URL to redirect to the user to - a unique ID for you to track the verification If you have enabled "On request creation" emails in your flow, this also sends them an email. You can optionally provide more information/claims about the user, like their name, date of birth and address. Any that are provided will be checked against evidence the user gives. If you do provide additional information about your user, you should let them know the information you are expecting them to verify. This helps prevent users getting stuck when the evidence they have does not match what you have provided. #### Existing verifications If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](https://docs.vouchsafe.id/api/v1/cancel-verification) endpoint. #### Expiry Verifications expire after the window configured on your flow (default: **7 days** from creation). Once expired, the verification link stops working and the verification will show as **Expired** in your dashboard. v You can override the expiry for a specific verification using the `expires_at` field. Provide an **ISO 8601 timestamp** (e.g. `2025-08-08T12:00:00Z`). **Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Request a new verification. Provide the user's email and the ID of one of your verification flows to send them through. Vouchsafe will respond with: - a URL to redirect to the user to - a unique ID for you to track the verification If you have enabled "On request creation" emails in your flow, this also sends them an email. You can optionally provide more information/claims about the user, like their name, date of birth and address. Any that are provided will be checked against evidence the user gives. If you do provide additional information about your user, you should let them know the information you are expecting them to verify. This helps prevent users getting stuck when the evidence they have does not match what you have provided. #### Existing verifications If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](/api/v1/cancel-verification) endpoint. #### Expiry Verifications expire after the window configured on your flow (default: **7 days** from creation). Once expired, the verification link stops working and the verification will show as **Expired** in your dashboard. v You can override the expiry for a specific verification using the `expires_at` field. Provide an **ISO 8601 timestamp** (e.g. `2025-08-08T12:00:00Z`). **Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -350,7 +350,7 @@ await client.v1.verifications.request({
 <dl>
 <dd>
 
-Get a single verification by ID. Returns the latest status, claim details and results for a verification you previously requested. Vouchsafe will respond with: - the verification status and timestamps - the identity claim details (e.g. name, email, phone number) - the list of checks performed (e.g. liveness, photo ID, email verification) including outcomes and validations - results of any background checks (e.g. radar, online footprint analysis, aml sanctions) #### Downloading files (artefacts) Some checks may include an `artefacts` array (for example: face scan or document images). For security reasons, the verification response only contains an `artefact key` — not the file itself. To download an artefact, use: - `GET /artefacts/{artefact_key}` This returns a **time-limited pre-signed URL** which can be used to download the file. #### Erased verifications If the data subject has exercised their right to erasure, the verification's `erased_at` timestamp will be set, and `erased_by` records the operator who ran the erasure. The verification's `status` and timestamps are retained so you keep an audit trail, but all personal data (claim details, extracted document details, artefacts and enrichments) will be empty. Check `erased_at` to distinguish an erased verification from one that simply never collected that data. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Get a single verification by ID. Returns the latest status, claim details and results for a verification you previously requested. Vouchsafe will respond with: - the verification status and timestamps - the identity claim details (e.g. name, email, phone number) - the list of checks performed (e.g. liveness, photo ID, email verification) including outcomes and validations - results of any background checks (e.g. radar, online footprint analysis, aml sanctions) #### Downloading files (artefacts) Some checks may include an `artefacts` array (for example: face scan or document images). For security reasons, the verification response only contains an `artefact key` — not the file itself. To download an artefact, use: - `GET /artefacts/{artefact_key}` This returns a **time-limited pre-signed URL** which can be used to download the file. #### Erased verifications If the data subject has exercised their right to erasure, the verification's `erased_at` timestamp will be set, and `erased_by` records the operator who ran the erasure. The verification's `status` and timestamps are retained so you keep an audit trail, but all personal data (claim details, extracted document details, artefacts and enrichments) will be empty. Check `erased_at` to distinguish an erased verification from one that simply never collected that data. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -415,7 +415,7 @@ await client.v1.verifications.get({
 <dl>
 <dd>
 
-Cancel an in progress verification. Only verifications with a status of `InProgress` can be cancelled. Any other status returns a `409`. Once cancelled, requesting a verification for the same email and flow creates a new verification. In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Cancel an in progress verification. Only verifications with a status of `InProgress` can be cancelled. Any other status returns a `409`. Once cancelled, requesting a verification for the same email and flow creates a new verification. In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -482,7 +482,7 @@ await client.v1.verifications.cancel({
 <dl>
 <dd>
 
-Get the currently authenticated team. Helpful for testing, especially when managing multiple client IDs and secrets. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Get the currently authenticated team. Helpful for testing, especially when managing multiple client IDs and secrets. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -606,7 +606,7 @@ await client.v1.team.create({
 <dl>
 <dd>
 
-Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details. Provide the user's details and the check(s) to run and receive the report. First line of address should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode). The supported checks are: - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll - `OnlineFootprint` checking against public traces of the user's online activity - `AML` checking international sanctions database, watchlists and other lists of high-risk people ### Caching and billing To make it easier to test and demo, if you run the same smart lookup query within four hours, your results will be cached and you will not be charged again. The `billable` field in the response body indicates whether tokens were charged for this call. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work).
+Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details. Provide the user's details and the check(s) to run and receive the report. First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode). The supported checks are: - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll - `OnlineFootprint` checking against public traces of the user's online activity - `AML` checking international sanctions database, watchlists and other lists of high-risk people ### Caching and billing To make it easier to test and demo, if you run the same smart lookup query within four hours, your results will be cached and you will not be charged again. The `billable` field in the response body indicates whether tokens were charged for this call. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work).
 
 </dd>
 </dl>
@@ -677,7 +677,7 @@ await client.v1.smartLookups.perform({
 <dl>
 <dd>
 
-Look up all addresses for a given UK postcode. Useful for guaranteeing that a user's address is recognised before onboarding. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Look up all addresses for a given UK postcode. Useful for guaranteeing that a user's address is recognised before onboarding. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -744,7 +744,7 @@ await client.v1.smartLookups.searchPostcode({
 <dl>
 <dd>
 
-Get a list of all the currently published verification flows. Use an ID from one of these flows to request verifications with the [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification). Referee-specific verification flows cannot be started independently, so are not returned by this endpoint. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Get a list of all the currently published verification flows. Use an ID from one of these flows to request verifications with the [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification). Referee-specific verification flows cannot be started independently, so are not returned by this endpoint. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -799,7 +799,7 @@ await client.v1.flows.list();
 <dl>
 <dd>
 
-Get a specific verification flow. Use an ID from one of these flows to request verifications with the [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification). \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Get a specific verification flow. Use an ID from one of these flows to request verifications with the [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification). \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -934,7 +934,7 @@ await client.v1.coverage.list({
 <dl>
 <dd>
 
-Get the access token, needed for all other API requests. You will need your client ID and secret from the **API Integration** tab of the Vouchsafe dashboard. Each access token is valid for 24 hours, after which you will need to re-authenticate. Once you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header. Use an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Get the access token, needed for all other API requests. You will need your client ID and secret from the **API Integration** tab of the Vouchsafe dashboard. Each access token is valid for 24 hours, after which you will need to re-authenticate. Once you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header. Use an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -1069,7 +1069,7 @@ await client.v1.artefacts.get({
 <dl>
 <dd>
 
-List monitored accounts. Returns accounts that have ongoing AML/sanctions monitoring enabled, with summary info including current alert status. Use cursor-based pagination to iterate through results. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+List monitored accounts. Returns accounts that have ongoing AML/sanctions monitoring enabled, with summary info including current alert status. Use cursor-based pagination to iterate through results. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -1135,7 +1135,7 @@ await client.v1.alerts.listAccounts({
 <dl>
 <dd>
 
-Get full account detail. Returns the account's personal details and all alerts. Each alert has a `source` field that determines its shape: - `"AML"` - triggered by a sanctions/PEP screening hit. Populates `matches[]` with the matched entities. - `"FraudBlocklist"` - triggered by a match in our internal network. Populates `matched_on` with the datapoint that matched it (`"email"` and/or `"face"`). \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Get full account detail. Returns the account's personal details and all alerts. Each alert has a `source` field that determines its shape: - `"AML"` - triggered by a sanctions/PEP screening hit. Populates `matches[]` with the matched entities. - `"FraudBlocklist"` - triggered by a match in our internal network. Populates `matched_on` with the datapoint that matched it (`"email"` and/or `"face"`). \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -1200,7 +1200,7 @@ await client.v1.alerts.getAccount({
 <dl>
 <dd>
 
-Toggle ongoing monitoring for an account. Enable or disable AML/sanctions screening for an existing account. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Toggle ongoing monitoring for an account. Enable or disable AML/sanctions screening for an existing account. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -1266,7 +1266,7 @@ await client.v1.alerts.toggle({
 <dl>
 <dd>
 
-Marks an alert as acknowledged. The acknowledgement will be attributed to the name of the API key used to make the request. This action is idempotent. Calling it on an already-acknowledged alert returns the original acknowledgement timestamp. The alert ID can be found in the webhook notification payload (`alertId`), or by calling `GET /v1/alerts/accounts/{id}` and reading the `id` field on an alert in the response. \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+Marks an alert as acknowledged. The acknowledgement will be attributed to the name of the API key used to make the request. This action is idempotent. Calling it on an already-acknowledged alert returns the original acknowledgement timestamp. The alert ID can be found in the webhook notification payload (`alertId`), or by calling `GET /v1/alerts/accounts/{id}` and reading the `id` field on an alert in the response. \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>
@@ -1403,7 +1403,7 @@ await client.v1.adverseMedia.check({
 <dl>
 <dd>
 
-This is Vouchsafe's headline Risk API. It gives you an instant picture of the identity fraud risk a customer represents, powered by our real-time fraud intelligence network and premium partner data. Pass the information you have about a customer, and Vouchsafe will scan our network for signs that an identity might be stolen, synthetic or otherwise risky, using verification data and shared reports made by other businesses using the platform. You can also run premium `enrichments`: - `OFFICIAL_RECORDS` will look for authoritative evidence of a claimed identity and address in official and semi-official databases from around the world, which you can use as an FCA-compliant eKYC onboarding process. - `ONLINE_FOOTPRINT` will analyse the identity's digital and online history, to determine if it is likely to be legitimate or recently made-up. - `AML` will search over [280 global databases](https://vouchsafe.id/coverage/) of high-risk entities connected to financial or economic crime, including sanctions, watchlists and politically exposed people. It also enrols the person in ongoing monitoring, reported as `alerts_enabled_at`. - `ADVERSE_MEDIA` searches news coverage for reported wrongdoing linked to fraud or financial crime. The more checks you turn on, the more complete the data you send needs to be. This endpoint always returns a `risk_score` between 0 and 100, and a `recommendation` based on that risk, along with extensive metadata so you can explore the discovered trust and risk signals. This endpoint can form the basis of a transaction monitoring or data-driven KYC/AML system. ### Recommendations Our Risk API returns one of three recommendations: `CLEAR`, `REVIEW`, and `REJECT`. ### Face scan Optionally send a `face_scan`: a live selfie or liveness image (JPEG or PNG, up to 10 MB). We'll check it against our fraud intelligence network to see whether the same face has been used under different identities. Without it, face-based checks are skipped. ### Address When the official records enrichment is turned on, a structured `address` is required. This should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode). See the `address` field below for how to split a flat, building name and street number. ### Sandbox In sandbox mode, `email` picks the recommendation you get back. \| `email` \| Recommendation \| \|---\|---\| \| contains `+reject` \| `REJECT` \| \| contains `+review` \| `REVIEW` \| \| anything else \| `CLEAR` \| The response echoes your input and includes only the enrichments you requested. Requested enrichments are shaped to match the outcome: - CLEAR: all pass - REVIEW: only the last requested enrichment fails - REJECT: all fail To return a record you can open in the sandbox dashboard, use `dwebb@email.com` (`CLEAR`), `jdoe@email.com` (`REVIEW`), or `eroberts@email.com` (`REJECT`). \> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+This is Vouchsafe's headline Risk API. It gives you an instant picture of the identity fraud risk a customer represents, powered by our real-time fraud intelligence network and premium partner data. Pass the information you have about a customer, and Vouchsafe will scan our network for signs that an identity might be stolen, synthetic or otherwise risky, using verification data and shared reports made by other businesses using the platform. You can also run premium `enrichments`: - `OFFICIAL_RECORDS` will look for authoritative evidence of a claimed identity and address in official and semi-official databases from around the world, which you can use as an FCA-compliant eKYC onboarding process. - `ONLINE_FOOTPRINT` will analyse the identity's digital and online history, to determine if it is likely to be legitimate or recently made-up. - `AML` will search over [280 global databases](https://venne.tech/coverage/) of high-risk entities connected to financial or economic crime, including sanctions, watchlists and politically exposed people. It also enrols the person in ongoing monitoring, reported as `alerts_enabled_at`. - `ADVERSE_MEDIA` searches news coverage for reported wrongdoing linked to fraud or financial crime. The more checks you turn on, the more complete the data you send needs to be. This endpoint always returns a `risk_score` between 0 and 100, and a `recommendation` based on that risk, along with extensive metadata so you can explore the discovered trust and risk signals. This endpoint can form the basis of a transaction monitoring or data-driven KYC/AML system. ### Recommendations Our Risk API returns one of three recommendations: `CLEAR`, `REVIEW`, and `REJECT`. ### Face scan Optionally send a `face_scan`: a live selfie or liveness image (JPEG or PNG, up to 10 MB). We'll check it against our fraud intelligence network to see whether the same face has been used under different identities. Without it, face-based checks are skipped. ### Address When the official records enrichment is turned on, a structured `address` is required. This should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode). See the `address` field below for how to split a flat, building name and street number. ### Sandbox In sandbox mode, `email` picks the recommendation you get back. \| `email` \| Recommendation \| \|---\|---\| \| contains `+reject` \| `REJECT` \| \| contains `+review` \| `REVIEW` \| \| anything else \| `CLEAR` \| The response echoes your input and includes only the enrichments you requested. Requested enrichments are shaped to match the outcome: - CLEAR: all pass - REVIEW: only the last requested enrichment fails - REJECT: all fail \> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
 
 </dd>
 </dl>

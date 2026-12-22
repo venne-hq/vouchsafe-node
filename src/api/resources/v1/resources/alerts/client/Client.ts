@@ -104,7 +104,7 @@ with summary info including current alert status.
 
 Use cursor-based pagination to iterate through results.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.ListAccountsRequest} request
  * @param {AlertsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.ListAlertAccountsResponse>} - OK
@@ -168,7 +168,7 @@ Each alert has a `source` field that determines its shape:
 - `"AML"` - triggered by a sanctions/PEP screening hit. Populates `matches[]` with the matched entities.
 - `"FraudBlocklist"` - triggered by a match in our internal network. Populates `matched_on` with the datapoint that matched it (`"email"` and/or `"face"`).
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.GetAccountAlertsRequest} request
  * @param {AlertsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.AlertAccountDetailResponse>} - OK
@@ -227,7 +227,7 @@ Each alert has a `source` field that determines its shape:
  * Toggle ongoing monitoring for an account.
 Enable or disable AML/sanctions screening for an existing account.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.ToggleAlertsInput} request
  * @param {AlertsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.ToggleAlertsResponse>} - OK
@@ -297,7 +297,7 @@ The alert ID can be found in the webhook notification payload (`alertId`),
 or by calling `GET /v1/alerts/accounts/{id}` and reading the `id` field
 on an alert in the response.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.AcknowledgeAlertsRequest} request
  * @param {AlertsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.AcknowledgeAlertResponse>} - OK

@@ -124,7 +124,7 @@ In sandbox mode, the endpoint returns a mock "pass" response with sandbox values
 > **Request behaviour:** This is a synchronous endpoint. Processing typically takes 5-15 seconds
 > depending on document complexity.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.SupportingDocumentVerifyRequest} request
  * @param {VerifyClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.SupportingDocumentVerificationResponse>} - Verification completed successfully

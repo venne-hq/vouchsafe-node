@@ -51,7 +51,7 @@ Derived from the weighted sum of trust and fraud signals detected. */
   metadata?: RiskMetadata;
   /** Whether the check consumed billable credits. */
   billable: boolean;
-  /** When ongoing AML monitoring was enabled (ISO 8601), or `null` if not active. See [Alerts API](https://docs.vouchsafe.id/api/v1/toggle-alerts). */
+  /** When ongoing AML monitoring was enabled (ISO 8601), or `null` if not active. See [Alerts API](/api/v1/toggle-alerts). */
   alerts_enabled_at: string | null;
   /** ISO 8601 timestamp of when this risk assessment was created. */
   created_at: string;

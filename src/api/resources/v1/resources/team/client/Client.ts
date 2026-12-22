@@ -59,7 +59,7 @@ export class TeamClient extends BaseService {
 
 Helpful for testing, especially when managing multiple client IDs and secrets.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {TeamClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.GetTeamResponse>} - OK
  *

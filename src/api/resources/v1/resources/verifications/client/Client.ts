@@ -97,7 +97,7 @@ export class VerificationsClient extends BaseService {
  * List all verifications for your team.
 This can be a long list, so filtering by status is recommended.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.ListVerificationsRequest} request
  * @param {VerificationsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.ListVerificationsResponse>} - OK
@@ -166,7 +166,7 @@ If you do provide additional information about your user, you should let them kn
 
 #### Existing verifications
 
-If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](https://docs.vouchsafe.id/api/v1/cancel-verification) endpoint.
+If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](/api/v1/cancel-verification) endpoint.
 
 #### Expiry
 
@@ -176,7 +176,7 @@ You can override the expiry for a specific verification using the `expires_at` f
 
 **Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.RequestVerificationInput} request
  * @param {VerificationsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.RequestVerificationResponse>} - Verification created
@@ -261,7 +261,7 @@ personal data (claim details, extracted document details, artefacts and enrichme
 empty. Check `erased_at` to distinguish an erased verification from one that simply never
 collected that data.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.GetVerificationsRequest} request
  * @param {VerificationsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.GetVerificationResponse>} - OK
@@ -324,7 +324,7 @@ Once cancelled, requesting a verification for the same email and flow creates a 
 
 In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.CancelVerificationsRequest} request
  * @param {VerificationsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.GetVerificationResponse>} - Verification cancelled

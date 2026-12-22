@@ -61,7 +61,7 @@ export class SmartLookupsClient extends BaseService {
  * Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details.
 Provide the user's details and the check(s) to run and receive the report.
 
-First line of address should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode).
+First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).
 
 The supported checks are:
   - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll
@@ -133,7 +133,7 @@ The `billable` field in the response body indicates whether tokens were charged 
  * Look up all addresses for a given UK postcode.
 Useful for guaranteeing that a user's address is recognised before onboarding.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.SearchPostcodeRequest} request
  * @param {SmartLookupsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.PostcodeResponse>} - A list of matching addresses

@@ -61,7 +61,7 @@ Use an ID from one of these flows to request verifications with the  [`POST /ver
 
 Referee-specific verification flows cannot be started independently, so are not returned by this endpoint.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {FlowsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.ListFlowsResponse>} - OK
  *
@@ -111,7 +111,7 @@ Referee-specific verification flows cannot be started independently, so are not 
 
 Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.GetFlowsRequest} request
  * @param {FlowsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.v1.GetFlowResponse>} - OK

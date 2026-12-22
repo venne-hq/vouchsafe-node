@@ -25,20 +25,7 @@ export class OAuthHandler implements RequestHandler {
       throw new Error(`No next handler set in OAuthHandler`);
     }
 
-    if (await this.applyAuthOverride(request)) {
-      return this.next.handle<T>(request);
-    }
-
-    if (!!request.config.accessToken) {
-      this.addAccessTokenHeader(request, request.config.accessToken);
-      return this.next.handle<T>(request);
-    }
-
-    if (!request.config.clientId || !request.config.clientSecret) {
-      return this.next.handle<T>(request);
-    }
-
-    await this.manageToken(request);
+    await this.authenticate(request);
 
     return this.next.handle<T>(request);
   }
@@ -55,11 +42,27 @@ export class OAuthHandler implements RequestHandler {
       throw new Error(`No next handler set in OAuthHandler`);
     }
 
-    if (!(await this.applyAuthOverride(request))) {
-      await this.manageToken(request);
-    }
+    await this.authenticate(request);
 
     yield* this.next.stream<T>(request);
+  }
+
+  /** Applies an explicit override, static token, or complete client-credentials pair. */
+  private async authenticate(request: Request): Promise<void> {
+    if (await this.applyAuthOverride(request)) {
+      return;
+    }
+
+    if (!!request.config.accessToken) {
+      this.addAccessTokenHeader(request, request.config.accessToken);
+      return;
+    }
+
+    if (!request.config.clientId || !request.config.clientSecret) {
+      return;
+    }
+
+    await this.manageToken(request);
   }
 
   /**

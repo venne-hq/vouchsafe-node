@@ -55,7 +55,7 @@ export interface GetSmartLookupResponse {
   /** Whether tokens were charged for this lookup. `false` when the result was served from the four-hour cache. */
   billable: boolean;
   metadata: SmartLookupMetadataApi;
-  /** When ongoing AML monitoring was turned on for this person (ISO 8601), or `null` if monitoring isn't active. See the [Alerts API](https://docs.vouchsafe.id/api/v1/toggle-alerts). */
+  /** When ongoing AML monitoring was turned on for this person (ISO 8601), or `null` if monitoring isn't active. See the [Alerts API](/api/v1/toggle-alerts). */
   alerts_enabled_at: string | null;
   /** When the lookup was run (ISO 8601). */
   created_at: string;
