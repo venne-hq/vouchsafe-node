@@ -91,7 +91,7 @@ In sandbox mode, the endpoint returns a mock "pass" response with sandbox values
 > **Request behaviour:** This is a synchronous endpoint. Processing typically takes 5-15 seconds
 > depending on document complexity.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type verifySupportingDocumentResponse200 = {
   data: SupportingDocumentVerificationResponse
@@ -434,7 +434,7 @@ If you do provide additional information about your user, you should let them kn
 
 #### Existing verifications
 
-If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](https://docs.vouchsafe.id/api/v1/cancel-verification) endpoint.
+If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](/api/v1/cancel-verification) endpoint.
 
 #### Expiry
 
@@ -444,7 +444,7 @@ You can override the expiry for a specific verification using the `expires_at` f
 
 **Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type requestVerificationResponse200 = {
   data: RequestVerificationResponse
@@ -518,7 +518,7 @@ export const requestVerification = async (requestVerificationInput: RequestVerif
 
 This can be a long list, so filtering by status is recommended.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type listVerificationsResponse200 = {
   data: ListVerificationsResponse
@@ -610,7 +610,7 @@ personal data (claim details, extracted document details, artefacts and enrichme
 empty. Check `erased_at` to distinguish an erased verification from one that simply never
 collected that data.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type getVerificationResponse200 = {
   data: GetVerificationResponse
@@ -677,7 +677,7 @@ Once cancelled, requesting a verification for the same email and flow creates a 
 
 In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type cancelVerificationResponse200 = {
   data: GetVerificationResponse
@@ -809,7 +809,7 @@ Get the currently authenticated team.
 
 Helpful for testing, especially when managing multiple client IDs and secrets.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type getTeamResponse200 = {
   data: Team
@@ -867,7 +867,7 @@ export const getTeam = async ( options?: RequestInit): Promise<getTeamResponse> 
 
 Provide the user's details and the check(s) to run and receive the report.
 
-First line of address should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode).
+First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).
 
 The supported checks are:
   - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll
@@ -944,7 +944,7 @@ export const performSmartLookup = async (smartLookupInput: SmartLookupInput, opt
 
 Useful for guaranteeing that a user's address is recognised before onboarding.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type searchPostcodeResponse200 = {
   data: PostcodeResponse
@@ -1017,7 +1017,7 @@ Use an ID from one of these flows to request verifications with the  [`POST /ver
 
 Referee-specific verification flows cannot be started independently, so are not returned by this endpoint.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type listFlowsResponse200 = {
   data: ListFlowsResponse
@@ -1076,7 +1076,7 @@ Get a specific verification flow.
 
 Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type getFlowResponse200 = {
   data: Flow
@@ -1210,7 +1210,7 @@ Once you have an access token, pass it in future requests as a [Bearer token](ht
 
 Use an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type authenticateResponse201 = {
   data: AuthenticateResponse
@@ -1351,7 +1351,7 @@ with summary info including current alert status.
 
 Use cursor-based pagination to iterate through results.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type listAccountsResponse200 = {
   data: ListAlertAccountsResponse
@@ -1420,7 +1420,7 @@ Each alert has a `source` field that determines its shape:
 - `"AML"` - triggered by a sanctions/PEP screening hit. Populates `matches[]` with the matched entities.
 - `"FraudBlocklist"` - triggered by a match in our internal network. Populates `matched_on` with the datapoint that matched it (`"email"` and/or `"face"`).
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type getAccountDetailResponse200 = {
   data: AlertAccountDetailResponse
@@ -1483,7 +1483,7 @@ export const getAccountDetail = async (id: string, options?: RequestInit): Promi
 
 Enable or disable AML/sanctions screening for an existing account.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type toggleAlertsResponse200 = {
   data: ToggleAlertsResponse
@@ -1560,7 +1560,7 @@ The alert ID can be found in the webhook notification payload (`alertId`),
 or by calling `GET /v1/alerts/accounts/{id}` and reading the `id` field
 on an alert in the response.
 
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type acknowledgeAlertResponse200 = {
   data: AcknowledgeAlertResponse

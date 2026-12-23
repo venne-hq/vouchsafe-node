@@ -23,7 +23,7 @@ You can also run premium `enrichments`:
 
 - `OFFICIAL_RECORDS` will look for authoritative evidence of a claimed identity and address in official and semi-official databases from around the world, which you can use as an FCA-compliant eKYC onboarding process.
 - `ONLINE_FOOTPRINT` will analyse the identity's digital and online history, to determine if it is likely to be legitimate or recently made-up.
-- `AML` will search over [280 global databases](https://vouchsafe.id/coverage/) of high-risk entities connected to financial or economic crime, including sanctions, watchlists and politically exposed people. It also enrols the person in ongoing monitoring, reported as `alerts_enabled_at`.
+- `AML` will search over [280 global databases](https://venne.tech/coverage/) of high-risk entities connected to financial or economic crime, including sanctions, watchlists and politically exposed people. It also enrols the person in ongoing monitoring, reported as `alerts_enabled_at`.
 - `ADVERSE_MEDIA` searches news coverage for reported wrongdoing linked to fraud or financial crime.
 
 The more checks you turn on, the more complete the data you send needs to be.
@@ -42,7 +42,7 @@ Optionally send a `face_scan`: a live selfie or liveness image (JPEG or PNG, up 
 
 ### Address
 
-When the official records enrichment is turned on, a structured `address` is required. This should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode). See the `address` field below for how to split a flat, building name and street number.
+When the official records enrichment is turned on, a structured `address` is required. This should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode). See the `address` field below for how to split a flat, building name and street number.
 
 ### Sandbox
 
@@ -62,9 +62,7 @@ Requested enrichments are shaped to match the outcome:
 - REVIEW: only the last requested enrichment fails
 - REJECT: all fail
 
-To return a record you can open in the sandbox dashboard, use `dwebb@email.com` (`CLEAR`), `jdoe@email.com` (`REVIEW`), or `eroberts@email.com` (`REJECT`).
-
-> This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  */
 export type checkRiskResponse201 = {
   data: GetRiskResponse

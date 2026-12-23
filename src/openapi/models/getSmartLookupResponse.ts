@@ -52,7 +52,7 @@ export interface GetSmartLookupResponse {
   /** The detailed data behind each check's result. */
   metadata: SmartLookupMetadataApi;
   /**
-   * When ongoing AML monitoring was turned on for this person (ISO 8601), or `null` if monitoring isn't active. See the [Alerts API](https://docs.vouchsafe.id/api/v1/toggle-alerts).
+   * When ongoing AML monitoring was turned on for this person (ISO 8601), or `null` if monitoring isn't active. See the [Alerts API](/api/v1/toggle-alerts).
    * @nullable
    */
   alerts_enabled_at: string | null;
