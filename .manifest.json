@@ -1,6 +1,6 @@
 {
-  "sdkGenVersion": "3.50.0",
-  "resolvedGeneratorVersion": "4.28.0",
+  "sdkGenVersion": "3.52.0",
+  "resolvedGeneratorVersion": "4.29.0",
   "config": {
     "schemaVersion": "sdk-config-ir/v1",
     "source": {

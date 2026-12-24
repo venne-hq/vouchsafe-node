@@ -30,7 +30,7 @@ If not provided, the last published flow is used instead. */
   flow_id?: string;
   /** To be deprecated - Use flow_id instead. */
   workflow_id?: string;
-  /** An identifier from your own systems, to avoid needing to store Vouchsafe's own ID. */
+  /** An identifier from your own systems, to avoid needing to store Venne's own ID. */
   external_id?: string;
   /** The URL to send the user to once they're verified. Defaults to the flow's URL. */
   redirect_url?: string;

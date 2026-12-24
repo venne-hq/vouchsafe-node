@@ -52,7 +52,7 @@ if it has not been erased. The status and timestamps are retained, but personal 
   flow_id?: string | null;
   /** To be deprecated - Use flow_id instead. */
   workflow_id?: string | null;
-  /** An identifier from your own systems, to avoid needing to store Vouchsafe's own ID Provided at request time. */
+  /** An identifier from your own systems, to avoid needing to store Venne's own ID Provided at request time. */
   external_id: string | null;
   identity_profile?: IdentityProfile;
   claim_details: ClaimDetails;

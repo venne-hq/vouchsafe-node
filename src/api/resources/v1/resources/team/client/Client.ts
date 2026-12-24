@@ -108,7 +108,7 @@ Helpful for testing, especially when managing multiple client IDs and secrets.
  * Create a new team (Partners only).
 Creates a new team with the specified configuration and admin users.
 
-Vouchsafe will respond with:
+Venne will respond with:
 
 - a unique team ID for tracking
 - the team name and public-facing name

@@ -153,7 +153,7 @@ This can be a long list, so filtering by status is recommended.
  * Request a new verification.
 Provide the user's email and the ID of one of your verification flows to send them through.
 
-Vouchsafe will respond with:
+Venne will respond with:
 
 - a URL to redirect to the user to
 - a unique ID for you to track the verification
@@ -234,7 +234,7 @@ You can override the expiry for a specific verification using the `expires_at` f
  * Get a single verification by ID.
 Returns the latest status, claim details and results for a verification you previously requested.
 
-Vouchsafe will respond with:
+Venne will respond with:
 
 - the verification status and timestamps
 - the identity claim details (e.g. name, email, phone number)

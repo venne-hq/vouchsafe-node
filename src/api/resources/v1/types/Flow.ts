@@ -1,7 +1,7 @@
 import * as core from '../../../../core';
 
 /**
- * The core feature of Vouchsafe is the verification flow.
+ * The core feature of Venne is the verification flow.
 
 It is a customisable set of steps that:
 
@@ -21,7 +21,7 @@ export interface Flow {
   created_at: string;
   /** When the flow was archived, formatted as an ISO 8601 string. Defaults to null if the flow is active */
   archived_at: string | null;
-  /** How many tokens the flow uses per completed verification. [What are tokens?](https://help.vouchsafe.id/en/articles/11075413-what-are-tokens) */
+  /** How many tokens the flow uses per completed verification. */
   tokens_per_verification: number;
 }
 

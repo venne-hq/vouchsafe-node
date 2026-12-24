@@ -57,7 +57,7 @@ export class FlowsClient extends BaseService {
   /**
  * Get a list of all the currently published verification flows.
 
-Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
+Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).
 
 Referee-specific verification flows cannot be started independently, so are not returned by this endpoint.
 
@@ -109,7 +109,7 @@ Referee-specific verification flows cannot be started independently, so are not 
   /**
  * Get a specific verification flow.
 
-Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
+Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).
 
 > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
  * @param {VouchsafeApi.v1.GetFlowsRequest} request

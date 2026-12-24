@@ -41,10 +41,10 @@ export class RiskClient extends BaseService {
   }
 
   /**
- * This is Vouchsafe's headline Risk API.
+ * This is Venne's headline Risk API.
 It gives you an instant picture of the identity fraud risk a customer represents, powered by our real-time fraud intelligence network and premium partner data.
 
-Pass the information you have about a customer, and Vouchsafe will scan our network for signs that an identity might be stolen, synthetic or otherwise risky, using verification data and shared reports made by other businesses using the platform.
+Pass the information you have about a customer, and Venne will scan our network for signs that an identity might be stolen, synthetic or otherwise risky, using verification data and shared reports made by other businesses using the platform.
 
 You can also run premium `enrichments`:
 

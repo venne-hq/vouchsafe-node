@@ -37,10 +37,10 @@ export class CoverageClient extends BaseService {
       }
 
       /**
- * Get the digital ID schemes, photo IDs, supporting documents and trusted data sources Vouchsafe covers, optionally filtered by country and/or type.
+ * Get the digital ID schemes, photo IDs, supporting documents and trusted data sources Venne covers, optionally filtered by country and/or type.
 Each item is listed once, with every jurisdiction it applies to in `country_codes`. Items that apply everywhere (e.g. passports, or supporting documents which aren't restricted by country) have an empty `country_codes` array.
 
-DIGITAL_ID includes our full digital ID provider catalog, not just the providers Vouchsafe has a working verification flow for — `id` is `null` for anything that can't be submitted anywhere today.
+DIGITAL_ID includes our full digital ID provider catalog, not just the providers Venne has a working verification flow for — `id` is `null` for anything that can't be submitted anywhere today.
  * @param {VouchsafeApi.v1.ListCoverageRequest} request
  * @param {CoverageClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VouchsafeApi.ListCoverageResponse>} - A list of supported coverage items

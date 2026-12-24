@@ -11,7 +11,7 @@ export interface CertifiedDetails {
   identity_profile_state: ProfileState;
   /** Whether the check was conducted in accordance with the relevant Supplementary Code. */
   supplementary_code_compliant: boolean;
-  /** The version of the UK DVS trust framework Vouchsafe was certified against at the time of the check. */
+  /** The version of the UK DVS trust framework Vouchsafe Limited was certified against at the time of the check. */
   trust_framework_version: string;
   /** Whether the identity verification step has been completed. */
   identity_verified: boolean;
@@ -23,9 +23,9 @@ export interface CertifiedDetails {
   date_of_address_check?: string;
   /** The entity that checked the evidence. */
   evidence_checked_by: string;
-  /** Whether Vouchsafe was registered to the UK digital identity services register at the time of the check. */
+  /** Whether Vouchsafe Limited was registered to the UK digital identity services register at the time of the check. */
   registration_confirmed: boolean;
-  /** Vouchsafe's entry on the UK digital identity services register. */
+  /** Vouchsafe Limited's entry on the UK digital identity services register. */
   registration_entry: string;
 }
 
